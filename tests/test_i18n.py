@@ -12,7 +12,7 @@ import unittest
 
 WEB = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "outil", "web")
 PAGE = os.path.join(os.path.dirname(WEB), "hub.html")
-FICHIERS = ["i18n.js", "mails.js", "notes.js", "agenda.js", "motsdepasse.js", "ssh.js"]
+FICHIERS = ["i18n.js", "mails.js", "notes.js", "agenda.js", "motsdepasse.js", "ssh.js", "parc.js"]
 BLOC = re.compile(r"I18N\.ajouter\(\{(.*?)\}\);", re.S)
 PAIRE = re.compile(r'"((?:[^"\\]|\\.)*)"\s*:\s*"((?:[^"\\]|\\.)*)"')
 

@@ -26,7 +26,8 @@ Everything runs on your PC, with no account and no online service.
   [Due dates](#due-dates) · [Message templates](#message-templates) ·
   [Clipboard](#clipboard)
 - Development: [Servers](#servers) · [Projects](#projects) · [GitHub](#github) ·
-  [Ports](#ports) · [Docker](#docker) · [API tester](#api-tester) · [SSH](#ssh)
+  [Ports](#ports) · [Docker](#docker) · [API tester](#api-tester) · [SSH](#ssh) ·
+  [Windows fleet](#windows-fleet)
 - Handy tools: [Toolbox](#toolbox) · [Snippets](#snippets)
 - [Settings](#settings)
 - [Security and privacy](#security-and-privacy)
@@ -567,6 +568,48 @@ One key per server, installed in one click.
 - Then, in a terminal: `ssh <short-name>` (a click on the row copies it).
 - Test the connection, open a terminal on the server, remove the key.
 
+### Windows fleet
+
+Monitor a Windows server (Hyper-V host, Active Directory) and the computers of
+its domain, from your PC. The server must accept SSH with a key: add it in
+**SSH** first. Switch the app on in the Apps page.
+
+![Windows fleet: dashboard](images/en/parc.webp)
+
+- **Settings**: the SSH server, the scheduled tasks to monitor ("Read the
+  server's tasks" suggests the existing ones) with their log folder, the
+  services to watch (on the server or inside a virtual machine), the virtual
+  machine administration account and the directory VM, the blocked-sites
+  group policy, the event source of your RAID check, the drive alert
+  threshold.
+- **Dashboard**: free space on the drives, last RAID check, virtual machines,
+  last run and result of the monitored tasks. "Needs attention" sums up what
+  is wrong.
+- **Bubble alerts**: failed task, drive almost full, RAID problem or no check
+  for two days, stopped virtual machine, unreachable server. The check runs
+  again on its own at the chosen interval (60 minutes by default).
+
+![Accounts and computers](images/en/parc-comptes.webp)
+
+- **Accounts and computers**: the users and computers of the domain, with
+  their last logon (inactive for more than 90 days in orange). Enable or
+  disable (the date is added to the description), unlock, set a new password,
+  create an account. Built-in accounts (administrator, guest, krbtgt), domain
+  controllers and the account used to manage the server are protected.
+- **Actions**: run a monitored task and read its log, restart a service from
+  the list, restart the server (you must type its name again; the restart
+  happens two minutes later and can still be cancelled).
+
+![Blocked sites](images/en/parc-sites.webp)
+
+- **Blocked sites**: the list of the chosen group policy, and the
+  organizational units where it applies. Add or remove sites, then "Save":
+  Chrome, Edge, Brave and Firefox are updated together, subdomains included.
+  Computers apply the list at their next policy refresh (90 minutes at most).
+- The administration account password is stored in the Windows credential
+  vault. A new user password is sent to the server for that action only: it
+  is not stored anywhere.
+
 ## Handy tools
 
 ### Toolbox
@@ -619,6 +662,9 @@ Your favourite commands and code snippets.
 - **Due dates**: a card number or an IBAN is refused.
 - **Clipboard**: the history stays in memory; it is never written to disk.
 - **API tester**: tokens and passwords are masked in the history.
+- **Windows fleet**: the administration account password is in the Windows
+  credential vault; commands go through SSH, and the values you type are never
+  written into the script that is sent.
 - **SSH**: the server password is only used to install the key; it is not
   stored.
 

@@ -27,7 +27,8 @@ PC, sans compte ni service en ligne.
   [Échéances](#échéances) · [Modèles de messages](#modèles-de-messages) ·
   [Presse-papiers](#presse-papiers)
 - Développement : [Serveurs](#serveurs) · [Projets](#projets) · [GitHub](#github) ·
-  [Ports](#ports) · [Docker](#docker) · [Testeur d'API](#testeur-dapi) · [SSH](#ssh)
+  [Ports](#ports) · [Docker](#docker) · [Testeur d'API](#testeur-dapi) · [SSH](#ssh) ·
+  [Parc Windows](#parc-windows)
 - Petits outils : [Boîte à outils](#boîte-à-outils) · [Extraits](#extraits)
 - [Réglages](#réglages)
 - [Sécurité et vie privée](#sécurité-et-vie-privée)
@@ -592,6 +593,51 @@ Une clé par serveur, posée en un clic.
   copie).
 - Tester la connexion, ouvrir un terminal sur le serveur, retirer la clé.
 
+### Parc Windows
+
+Suivre un serveur Windows (hôte Hyper-V, Active Directory) et les postes de son
+domaine, depuis votre PC. Le serveur doit accepter SSH avec une clé : ajoutez-le
+d'abord dans **SSH**. Application à cocher dans la page Applications.
+
+![Parc Windows : tableau de bord](images/fr/parc.webp)
+
+- **Réglages** : le serveur SSH, les tâches planifiées à suivre (« Lire les
+  tâches du serveur » propose celles qui existent) avec le dossier de leur
+  journal, les services à surveiller (sur le serveur ou dans une machine
+  virtuelle), le compte d'administration des machines virtuelles et la VM de
+  l'annuaire, la stratégie de groupe des sites bloqués, la source
+  d'événements de votre contrôle du RAID, le seuil d'alerte des disques.
+- **Tableau de bord** : place libre des disques, dernier contrôle du RAID,
+  machines virtuelles, dernier passage et résultat des tâches suivies.
+  « Points à surveiller » résume ce qui ne va pas.
+- **Alertes par la bulle** : tâche en échec, disque presque plein, RAID en
+  défaut ou plus contrôlé depuis deux jours, machine virtuelle arrêtée,
+  serveur injoignable. Le relevé se refait seul à l'intervalle choisi
+  (60 minutes par défaut).
+
+![Comptes et postes](images/fr/parc-comptes.webp)
+
+- **Comptes et postes** : les utilisateurs et les ordinateurs du domaine, avec
+  leur dernière connexion (inactifs depuis plus de 90 jours en orange).
+  Activer ou désactiver (la date est ajoutée à la description), déverrouiller,
+  donner un nouveau mot de passe, créer un compte. Les comptes intégrés
+  (administrateur, invité, krbtgt), les contrôleurs de domaine et le compte
+  qui sert à gérer le serveur sont protégés.
+- **Actions** : lancer une tâche suivie et lire son journal, redémarrer un
+  service de la liste, redémarrer le serveur (il faut retaper son nom ; le
+  redémarrage part deux minutes plus tard et peut encore être annulé).
+
+![Sites bloqués](images/fr/parc-sites.webp)
+
+- **Sites bloqués** : la liste de la stratégie de groupe choisie, et les
+  unités d'organisation où elle s'applique. Ajouter ou retirer des sites, puis
+  « Enregistrer » : Chrome, Edge, Brave et Firefox sont mis à jour ensemble,
+  sous-domaines compris. Les postes appliquent la liste à leur prochaine mise
+  à jour des stratégies (90 minutes au plus).
+- Le mot de passe du compte d'administration est rangé dans le coffre de
+  Windows. Un nouveau mot de passe d'utilisateur part au serveur pour cette
+  seule action : il n'est enregistré nulle part.
+
 ## Petits outils
 
 ### Boîte à outils
@@ -648,6 +694,9 @@ Vos commandes et bouts de code favoris.
   le disque.
 - **Testeur d'API** : les jetons et mots de passe sont masqués dans
   l'historique.
+- **Parc Windows** : le mot de passe du compte d'administration est dans le
+  coffre de Windows ; les commandes partent par SSH, et les valeurs saisies ne
+  sont jamais écrites dans le script envoyé.
 - **SSH** : le mot de passe du serveur ne sert qu'à déposer la clé ; il n'est
   pas enregistré.
 

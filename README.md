@@ -62,6 +62,9 @@ anglais, thème clair ou sombre, palette de commandes (Ctrl + K).
   état Git ; fichiers `.env` sauvegardés dans le coffre chiffré.
 - **Serveurs**, **GitHub** (dépôts, pull requests, issues, GitHub Actions),
   **Ports**, **Docker**, **Testeur d'API**, **SSH**.
+- **Parc Windows** : un serveur Windows suivi par SSH (disques, RAID, machines
+  virtuelles, tâches de sauvegarde), alertes par la bulle, comptes et postes
+  du domaine, redémarrage d'un service, sites bloqués d'une stratégie de groupe.
 
 **Petits outils**
 - **Boîte à outils** (JWT, Base64, JSON, UUID, expressions régulières…) et

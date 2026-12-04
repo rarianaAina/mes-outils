@@ -57,6 +57,7 @@ PRESENCES = ("bulle_icone", "bulle", "icone")
 
 # Textes de la bulle en anglais (langue choisie dans les Réglages).
 ANGLAIS = {
+    "Parc Windows": "Windows fleet",
     "Ouvrir le tableau de bord": "Open the dashboard", "Note rapide": "Quick note", "Mails": "Mail",
     "non lus": "unread", "Agenda": "Calendar", "Notes": "Notes", "Mots de passe": "Passwords",
     "Projets": "Projects", "GitHub": "GitHub", "en échec": "failing", "Serveurs locaux": "Local servers",
@@ -86,7 +87,7 @@ ANGLAIS = {
 # avec le titre de la carte de rappel.
 APPS_ALERTES = {"temps": "Pomodoro", "taches": "Tâche", "contacts": "Relance", "factures": "Facture",
                 "depenses": "Budget", "documents": "Document", "echeances": "Échéance", "reunions": "Réunion",
-                "missions": "Missions"}
+                "missions": "Missions", "parc": "Parc Windows"}
 
 
 def tr(texte, **valeurs):

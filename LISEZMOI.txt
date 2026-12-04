@@ -186,6 +186,30 @@ SSH       Une clé par serveur, posée en un clic : « ＋ Nouveau serveur »,
              raccourcis dans %USERPROFILE%\.ssh\config (blocs « Mes outils »),
              liste dans donnees\ssh.json (aucun secret).
 
+Parc Windows
+             Un serveur Windows (hôte Hyper-V, Active Directory) suivi par SSH :
+             ajoutez-le d'abord dans SSH, puis Réglages (serveur, tâches
+             planifiées à suivre et dossier de leur journal, services, compte
+             d'administration des machines virtuelles, VM de l'annuaire,
+             stratégie des sites bloqués, source d'événements du contrôle du
+             RAID, seuil d'alerte des disques, intervalle du relevé).
+             Tableau de bord : disques, RAID, machines virtuelles, tâches ;
+             alertes par la bulle (tâche en échec, disque presque plein, RAID,
+             VM arrêtée, serveur injoignable). Comptes et postes : activer,
+             désactiver (date ajoutée à la description), déverrouiller, nouveau
+             mot de passe, créer un compte ; comptes intégrés, contrôleurs de
+             domaine et compte d'administration protégés. Actions : lancer une
+             tâche, lire son journal, redémarrer un service ou le serveur (nom
+             à retaper, départ dans 2 minutes, annulable). Sites bloqués :
+             ajouter ou retirer des sites, Chrome, Edge, Brave et Firefox mis à
+             jour ensemble ; appliqué sur les postes sous 90 minutes.
+             Les valeurs saisies partent sur l'entrée de ssh, jamais dans le
+             script envoyé. Mot de passe d'administration : coffre de Windows
+             (« MesOutils:parc:… ») ; un nouveau mot de passe d'utilisateur
+             n'est enregistré nulle part.
+             Fichiers : réglages dans outils.json (section « parc »), dernier
+             relevé dans donnees\parc.json.
+
 GitHub    Tous vos dépôts (publics, privés, ceux de vos organisations),
              avec recherche et filtre (privés, publics, sur ce PC ou non).
              Connexion une seule fois : « Connecter GitHub » affiche un code
